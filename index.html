@@ -50,7 +50,7 @@ h1{font-family:"Roboto Serif",Georgia,serif;font-size:34px;font-weight:700;lette
 .crow .amt small{display:block;font-size:11px;font-weight:400;color:var(--muted)}
 .dcal{display:flex;gap:6px;align-items:flex-end;height:150px;margin-top:6px}
 .dcal .m{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;cursor:pointer}
-.dcal .stk{width:100%;max-width:38px;display:flex;flex-direction:column-reverse;border-radius:5px 5px 2px 2px;overflow:hidden}
+.dcal .stk{width:50%;max-width:19px;display:flex;flex-direction:column-reverse;border-radius:3px 3px 1px 1px;overflow:hidden}
 .dcal .a{font-size:9.5px;color:#3A3A3C;margin-bottom:2px;white-space:nowrap}
 .dcal .l{font-size:10px;color:var(--muted);margin-top:3px;white-space:nowrap}
 .dcal .m.sel .l{color:var(--ink);font-weight:600}
@@ -178,7 +178,7 @@ details ul{padding-left:1.2em;margin:6px 0 0}
 </div>
 
 <script>
-const VERSION = "v6.2";
+const VERSION = "v6.3";
 // No expense numbers live in this file. They are fetched from your private Apps Script with your key.
 const LS = {get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 
