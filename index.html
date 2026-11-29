@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
-<title>Yumi's McGill Expenses</title>
+<title>McGill Expenses</title>
 <style>
 /* McGill Expenses — EP Simulator sizes, McGill red + Helvetica */
 :root{--tint:#ED1B2F;--ink:#1C1C1E;--bg:#F2F2F7;--card:#fff;--line:#E5E5EA;--muted:#6E6E73;--ok:#248A3D;--bad:#E0362C;--sep:rgba(60,60,67,.12);--soft:#F5A3AB;--red:#ED1B2F}
@@ -101,7 +101,7 @@ details ul{padding-left:1.2em;margin:6px 0 0}
 <div class="wrap">
   <div class="titlebar">
     <img src="icon-180.png" alt="McGill">
-    <h1>Yumi's McGill Expenses</h1>
+    <h1>McGill Expenses</h1>
   </div>
   <div class="sub" id="sub"></div>
 
@@ -137,7 +137,7 @@ details ul{padding-left:1.2em;margin:6px 0 0}
   <div class="sec">
     <h3>Spending by category</h3>
     <div class="rpanel">
-      <p class="rsub">“Living allowance” is money sent to Yumi's TD account; what she spent it on isn't tracked here.</p>
+      <p class="rsub">“Living allowance” is money sent to her Bank account; what she spent it on isn't tracked here.</p>
       <div id="cats"></div>
     </div>
   </div>
@@ -164,7 +164,7 @@ details ul{padding-left:1.2em;margin:6px 0 0}
     <summary>How it's calculated</summary>
     <ul>
       <li>Essentials = the sheet's Essentials column; Other = the column next to it. Positive amounts are RESP withdrawals.</li>
-      <li>EAP (Educational Assistance Payment) is the grant + growth portion, taxable to Yumi. PSE (Post-Secondary Education) is a return of contributions, tax-free.</li>
+      <li>EAP (Educational Assistance Payment) is the grant + growth portion, taxable to the student. PSE (Post-Secondary Education) is a return of contributions, tax-free.</li>
       <li>Categories: Tuition → Tuition · Residences / Royal Victoria College → Housing · Living Expense → Living allowance · Air Canada / Trip.com → Flights · Ikea → Dorm supplies · SUSMcGill → Student fees.</li>
     </ul>
   </details>
@@ -174,7 +174,7 @@ details ul{padding-left:1.2em;margin:6px 0 0}
 </div>
 
 <script>
-const VERSION = "v6.0";
+const VERSION = "v6.1";
 // No expense numbers live in this file. They are fetched from your private Apps Script with your key.
 const LS = {get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 
@@ -288,7 +288,7 @@ function render(tx, asOf, src) {
 
   // Summary
   const sm = $("summary");
-  sm.append("Yumi has drawn ", putMoney(el("b"), inflow), " from the RESP and spent ",
+  sm.append("Drawn ", putMoney(el("b"), inflow), " from the RESP and spent ",
     putMoney(el("b"), out), " so far, leaving ", putMoney(el("b"), net), ". The biggest cost is ",
     el("b", null, catList[0].n.toLowerCase()), " at ", el("b", null, catList[0].s.toFixed(0) + "%"), " of all spending.");
 
