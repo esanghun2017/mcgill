@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="McGill">
@@ -18,6 +18,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <title>McGill Expenses</title>
 <style>
+html,body{touch-action:pan-x pan-y}
+
 button,input,select,textarea{font-family:inherit}
 /* McGill Expenses — EP Simulator sizes, McGill red + Helvetica */
 :root{--tint:#ED1B2F;--ink:#1C1C1E;--bg:#F2F2F7;--card:#fff;--line:#E5E5EA;--muted:#6E6E73;--ok:#248A3D;--bad:#E0362C;--sep:rgba(60,60,67,.12);--soft:#F5A3AB;--red:#ED1B2F}
@@ -101,6 +103,13 @@ details ul{padding-left:1.2em;margin:6px 0 0}
 .err{color:var(--bad);font-size:var(--t-sub);margin:10px 4px 0;min-height:18px}
 .setlink{background:none;border:none;color:#8E8E93;font:inherit;font-size:var(--t-cap1);text-decoration:underline;padding:4px;cursor:pointer}
 </style>
+<script>
+/* No pinch / double-tap zoom */
+(function(){var p=function(e){e.preventDefault()};
+["gesturestart","gesturechange","gestureend"].forEach(function(t){document.addEventListener(t,p,{passive:false})});
+document.addEventListener("touchmove",function(e){if(e.touches.length>1||(e.scale&&e.scale!==1))e.preventDefault()},{passive:false});
+})();
+</script>
 </head>
 <body>
 <div id="ptr"><div class="spn"><i style="transform:rotate(0deg);opacity:0.25"></i><i style="transform:rotate(30deg);opacity:0.32"></i><i style="transform:rotate(60deg);opacity:0.39"></i><i style="transform:rotate(90deg);opacity:0.45"></i><i style="transform:rotate(120deg);opacity:0.52"></i><i style="transform:rotate(150deg);opacity:0.59"></i><i style="transform:rotate(180deg);opacity:0.66"></i><i style="transform:rotate(210deg);opacity:0.73"></i><i style="transform:rotate(240deg);opacity:0.80"></i><i style="transform:rotate(270deg);opacity:0.86"></i><i style="transform:rotate(300deg);opacity:0.93"></i><i style="transform:rotate(330deg);opacity:1.00"></i></div><div class="ptrtxt"></div></div>
