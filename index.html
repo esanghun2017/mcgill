@@ -101,6 +101,36 @@ details ul{padding-left:1.2em;margin:6px 0 0}
 .btn{display:block;width:100%;margin-top:18px;padding:14px;border:none;border-radius:12px;background:var(--tint);color:#fff;font-size:var(--t-head);font-weight:600;font-family:inherit}
 .btn.plain{background:transparent;color:var(--tint);margin-top:6px}
 .err{color:var(--bad);font-size:var(--t-sub);margin:10px 4px 0;min-height:18px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(249,249,249,.94);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid rgba(60,60,67,.29);display:none;padding:7px 0 calc(2px + env(safe-area-inset-bottom))}
+nav button{flex:1;background:none;border:none;color:#999;font-family:inherit;font-size:10px;font-weight:500;letter-spacing:.1px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:0 0 4px;cursor:pointer}
+nav button svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:var(--tint)}
+nav button.on svg{stroke-width:2}
+.view{display:none}.view.on{display:block}
+.wrap{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+.cards3{grid-template-columns:2fr 1fr 1fr}
+.paid{color:var(--ok)}
+.grow{padding:10px 0;border-bottom:.5px solid var(--sep)}
+.grow:last-child{border-bottom:0}
+.grow .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:var(--t-sub);line-height:18px}
+.grow .top b{font-weight:600}
+.grow .top .amt{font-weight:600;white-space:nowrap}
+.grow .trk{display:flex;height:8px;border-radius:4px;background:#F2F2F7;overflow:hidden;margin:7px 0 5px}
+.grow .trk div{height:100%}
+.grow .bot{display:flex;justify-content:space-between;font-size:var(--t-foot);line-height:16px;color:var(--muted)}
+details.grp{margin:0 0 10px;color:var(--ink);font-size:var(--t-sub);line-height:18px}
+td.r small.spend{color:var(--red)}td.r small.paid{color:var(--ok)}
+.grp summary{display:flex;justify-content:space-between;align-items:baseline;gap:10px;list-style:none;background:#fff;border-radius:16px;padding:13px 16px;font-size:var(--t-sub);font-weight:600}
+.grp summary::-webkit-details-marker{display:none}
+.grp summary .cnt{font-weight:400;color:var(--muted);font-size:var(--t-foot);margin-left:6px}
+.grp summary .chev{color:#C7C7CC;margin-left:8px;display:inline-block;transition:transform .2s}
+.grp[open] summary{border-radius:16px 16px 0 0}
+.grp[open] summary .chev{transform:rotate(90deg)}
+.grp table{border-radius:0 0 16px 16px;padding-top:0}
+.grp td{border-top:.5px solid var(--sep)}
+.code{font-size:var(--t-cap1);color:var(--muted);letter-spacing:.02em}
+.okline{font-size:var(--t-foot);line-height:16px;margin-top:10px;padding:8px 10px;background:#E8F5EC;color:#1B6E31;border-radius:12px}
+@media(max-width:640px){.cards3{grid-template-columns:1fr 1fr}.cards3 .big{grid-column:span 2}}
 .setlink{background:none;border:none;color:#8E8E93;font:inherit;font-size:var(--t-cap1);text-decoration:underline;padding:4px;cursor:pointer}
 </style>
 <script>
@@ -133,6 +163,7 @@ document.addEventListener("touchmove",function(e){if(e.touches.length>1||(e.scal
 
   <div id="main" style="display:none">
 
+  <div class="view on" id="v-ovr">
   <div class="cards">
     <div class="card big">
       <div class="k">Remaining balance</div>
@@ -166,7 +197,59 @@ document.addEventListener("touchmove",function(e){if(e.touches.length>1||(e.scal
       <div class="ctake" id="mdetail"></div>
     </div>
   </div>
+  </div>
 
+  <div class="view" id="v-acc">
+    <div id="acc-none" class="notes" style="display:none;margin-top:6px">The McGill account summary isn't connected yet. Add the <b>ACCOUNT</b> part to the Apps Script and deploy a new version, then pull down to update.</div>
+    <div id="acc-main">
+    <div class="cards cards3">
+      <div class="card big">
+        <div class="k">Balance due</div>
+        <div class="v spend" id="a-due"></div>
+        <div class="d" id="a-dued">Winter term charges not yet paid</div>
+        <div class="ubar" id="a-bar"></div>
+        <div class="scale"><span id="a-pct"></span><span id="a-chg"></span></div>
+      </div>
+      <div class="card"><div class="k">Total charged</div><div class="v" id="a-charged"></div><div class="d">Fall + Winter</div></div>
+      <div class="card"><div class="k">Paid</div><div class="v paid" id="a-paid"></div><div class="d" id="a-paidd"></div></div>
+    </div>
+
+    <p class="notes" id="a-summary"></p>
+
+    <div class="sec">
+      <h3>By group</h3>
+      <div class="rpanel">
+        <p class="rsub">Bar = total charged. Green is paid, red is still due.</p>
+        <div id="a-groups"></div>
+        <div class="legend"><i style="background:var(--ok)"></i>Paid<i style="background:var(--tint)"></i>Due</div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h3>Payments received</h3>
+      <table>
+        <thead><tr><th>Item</th><th class="r">Amount</th></tr></thead>
+        <tbody id="a-pays"></tbody>
+      </table>
+    </div>
+
+    <div class="sec">
+      <h3>All charges</h3>
+      <div id="a-items"></div>
+    </div>
+
+    <details>
+      <summary>About this page</summary>
+      <ul>
+        <li>From McGill's Minerva Account Summary. It lists every charge and payment on Yumi's student account; anticipated financial aid and memo items are not included.</li>
+        <li>Paid per line = charge − balance. Most fees are billed for the full year, with the Winter half still due.</li>
+        <li>Groups: Tuition = Quebec tuition + out-of-province supplement · Residence = RVC rent and residence fees · Meal plan = meal plan + oneCard Flex · University fees = registration, services, IT, athletics and admin · Health &amp; legal plans = SSMU plans marked * · Student society fees = SSMU, SUS and other student levies.</li>
+      </ul>
+    </details>
+    </div>
+  </div>
+
+  <div class="view" id="v-txs">
   <div class="sec">
     <h3>All transactions</h3>
     <table>
@@ -184,12 +267,19 @@ document.addEventListener("touchmove",function(e){if(e.touches.length>1||(e.scal
     </ul>
   </details>
   </div>
+  </div>
 
   <div class="foot"><span id="foot"></span><br><button class="setlink" id="gear">Settings</button></div>
 </div>
 
+<nav id="nav">
+  <button class="on" data-v="ovr"><svg viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h5v-5.5h3V20h5V9.5"/></svg>Overview</button>
+  <button data-v="acc"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4L6 21z"/><path d="M9 8h6M9 12h6M9 16h3.5"/></svg>McGill Account</button>
+  <button data-v="txs"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r=".6"/><circle cx="4" cy="12" r=".6"/><circle cx="4" cy="18" r=".6"/></svg>Transactions</button>
+</nav>
+
 <script>
-const VERSION = "v6.6";
+const VERSION = "v7.0";
 // No expense numbers live in this file. They are fetched from your private Apps Script with your key.
 const LS = {get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 
@@ -229,8 +319,17 @@ async function fetchData(url, key) {
   } finally { clearTimeout(t); }
 }
 let loaded = false;
-const showMain = () => { $("setup").style.display = "none"; $("main").style.display = ""; };
-const use = (j, src) => { render(j.rows, j.asOf, src); showMain(); loaded = true; };
+const showMain = () => { $("setup").style.display = "none"; $("main").style.display = ""; $("nav").style.display = "flex"; };
+const use = (j, src) => { render(j.rows, j.asOf, src); renderAccount(j.account); showMain(); loaded = true; };
+let view = LS.get("mcg.view") || "ovr";
+function showView(v) {
+  view = v; LS.set("mcg.view", v);
+  ["ovr", "acc", "txs"].forEach(k => $("v-" + k).classList.toggle("on", k === v));
+  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => showView(b.dataset.v));
+showView(view);
 async function refresh() {
   const url = LS.get("mcg.url"), key = LS.get("mcg.key");
   if (!url || !key) { openSetup(false); return; }
@@ -247,7 +346,7 @@ async function refresh() {
 function openSetup(canCancel) {
   $("in-url").value = LS.get("mcg.url") || ""; $("in-key").value = LS.get("mcg.key") || "";
   $("cancel").style.display = canCancel ? "block" : "none"; $("setup-err").textContent = "";
-  $("main").style.display = "none"; $("setup").style.display = "block"; $("sub").textContent = "Settings";
+  $("main").style.display = "none"; $("nav").style.display = "none"; $("setup").style.display = "block"; $("sub").textContent = "Settings";
 }
 $("gear").onclick = () => openSetup(loaded);
 $("cancel").onclick = () => { refresh(); };
@@ -365,6 +464,97 @@ function render(tx, asOf, src) {
 }
 
 
+
+// McGill account summary (ACCOUNT tab of the sheet, sent by the Apps Script)
+const GROUPS = ["Tuition", "Residence", "Meal plan", "University fees", "Health & legal plans", "Student society fees"];
+function renderAccount(acc) {
+  ["a-bar", "a-summary", "a-groups", "a-pays", "a-items"].forEach(id => $(id).replaceChildren());
+  const ok = acc && Array.isArray(acc.items) && acc.items.length;
+  $("acc-none").style.display = ok ? "none" : "";
+  $("acc-main").style.display = ok ? "" : "none";
+  if (!ok) return;
+  const items = acc.items.map(([code, desc, group, charge, payment, balance]) => ({code, desc, group, charge: +charge || 0, payment: +payment || 0, balance: +balance || 0}));
+  const charges = items.filter(i => i.group !== "Payment" && i.charge);
+  const pays = items.filter(i => i.group === "Payment" || i.payment);
+  const charged = charges.reduce((a, i) => a + i.charge, 0);
+  const paid = pays.reduce((a, i) => a + i.payment, 0);
+  const due = charges.reduce((a, i) => a + i.balance, 0);
+  const r2 = (v) => Math.round(v * 100) / 100;
+
+  putMoney($("a-due"), due);
+  putMoney($("a-charged"), charged);
+  putMoney($("a-paid"), paid);
+  $("a-paidd").textContent = `${pays.length} payments and deposits`;
+  const pct = charged ? paid / charged * 100 : 0;
+  const b1 = el("div"); b1.style.width = pct + "%"; b1.style.background = "var(--ok)";
+  const b2 = el("div"); b2.style.width = (100 - pct) + "%"; b2.style.background = "var(--tint)";
+  $("a-bar").append(b1, b2);
+  $("a-pct").textContent = `${pct.toFixed(1)}% paid`;
+  $("a-chg").textContent = short(charged);
+  if (acc.asOf) $("a-dued").textContent = `Statement of ${fmtDate(acc.asOf)}`;
+
+  // Groups
+  const gm = new Map();
+  for (const i of charges) {
+    const g = GROUPS.includes(i.group) ? i.group : "Student society fees";
+    const o = gm.get(g) || {g, c: 0, b: 0, list: []};
+    o.c += i.charge; o.b += i.balance; o.list.push(i); gm.set(g, o);
+  }
+  const groups = [...gm.values()].sort((a, b) => b.c - a.c);
+  const top = groups[0];
+  const resDue = (gm.get("Residence") || {b: 0}).b, tuiDue = due - resDue;
+  const sm = $("a-summary");
+  sm.append("McGill has charged ", putMoney(el("b"), charged), " for Year 1. ",
+    putMoney(el("b"), paid), " is paid, so ", putMoney(el("b"), due), " is still due: ",
+    putMoney(el("b"), resDue), " for residence and ", putMoney(el("b"), tuiDue), " for tuition and fees. ",
+    "The biggest charge is ", el("b", null, top.g.toLowerCase()), " at ", el("b", null, (top.c / charged * 100).toFixed(0) + "%"), " of the total.");
+
+  const gmax = top.c || 1;
+  for (const o of groups) {
+    const row = el("div", "grow");
+    const t = el("div", "top"); t.append(el("b", null, o.g), putMoney(el("span", "amt"), o.c));
+    const trk = el("div", "trk"); trk.style.width = (o.c / gmax * 100) + "%";
+    const p1 = el("div"); p1.style.width = ((o.c - o.b) / o.c * 100) + "%"; p1.style.background = "var(--ok)";
+    const p2 = el("div"); p2.style.width = (o.b / o.c * 100) + "%"; p2.style.background = "var(--tint)";
+    trk.append(p1, p2);
+    const bt = el("div", "bot");
+    const l = el("span"); l.append("Paid ", putMoney(el("span", "paid"), r2(o.c - o.b)));
+    const r = el("span"); if (o.b > 0.005) r.append("Due ", putMoney(el("span", "spend"), o.b)); else r.append(el("span", "paid", "Fully paid"));
+    bt.append(l, r);
+    row.append(t, trk, bt);
+    $("a-groups").append(row);
+  }
+
+  // Payments
+  for (const i of pays) {
+    const tr = el("tr");
+    const it = el("td", "it"); it.append(el("b", null, i.desc), el("small", null, i.code));
+    tr.append(it, putMoney(el("td", "r inc"), i.payment, "+"));
+    $("a-pays").append(tr);
+  }
+
+  // Line items by group
+  for (const o of groups) {
+    const d = el("details", "grp");
+    const s = el("summary");
+    const left = el("span"); left.append(o.g, el("span", "cnt", `${o.list.length} item${o.list.length > 1 ? "s" : ""}`));
+    const right = el("span"); right.append(putMoney(el("span"), o.c), el("span", "chev", "›"));
+    s.append(left, right); d.append(s);
+    const tb = el("table"); const body = el("tbody");
+    o.list.sort((a, b) => b.charge - a.charge).forEach(i => {
+      const tr = el("tr");
+      const it = el("td", "it"); it.append(el("b", null, i.desc), el("small", null, i.code));
+      const a = putMoney(el("td", "r"), i.charge);
+      const sm2 = el("small");
+      if (i.balance > 0.005) { sm2.append("Due ", putMoney(el("span"), i.balance)); sm2.className = "spend"; sm2.style.fontWeight = "400"; }
+      else { sm2.textContent = "Paid"; sm2.className = "paid"; sm2.style.fontWeight = "400"; }
+      a.append(sm2);
+      tr.append(it, a); body.append(tr);
+    });
+    tb.append(body); d.append(tb);
+    $("a-items").append(d);
+  }
+}
 
 // Pull down at the top of the page to update (reloads the newest version from GitHub)
 (() => {
