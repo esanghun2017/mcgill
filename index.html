@@ -77,6 +77,9 @@ details{margin-top:22px;font-size:var(--t-foot);color:var(--muted);line-height:1
 summary{cursor:pointer;color:var(--ink);font-size:var(--t-sub);font-weight:500}
 details ul{padding-left:1.2em;margin:6px 0 0}
 .foot{font-size:var(--t-foot);color:#8E8E93;line-height:1.7;margin-top:16px;text-align:center}
+/* Raised (3D) boxes */
+.card,.notes,.rpanel,table,details.grp,.atot{background:linear-gradient(180deg,#FFFFFF 0%,#F7F7FA 100%);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 6px 14px rgba(0,0,0,.10),0 2px 4px rgba(0,0,0,.06)}
+.cards{margin-bottom:16px}.notes{margin-bottom:8px}
 @media(max-width:640px){
   .wrap{padding-left:16px;padding-right:16px}
   h1{font-size:var(--t-large)}
@@ -118,18 +121,18 @@ nav button.on svg{stroke-width:2}
 .grow .trk{display:flex;height:8px;border-radius:4px;background:#F2F2F7;overflow:hidden;margin:7px 0 5px}
 .grow .trk div{height:100%}
 .grow .bot{display:flex;justify-content:space-between;font-size:var(--t-foot);line-height:16px;color:var(--muted)}
-details.grp{margin:0 0 10px;color:var(--ink);font-size:var(--t-sub);line-height:18px}
+details.grp{margin:0 0 12px;border-radius:16px;color:var(--ink);font-size:var(--t-sub);line-height:18px}
 td.r small.spend{color:var(--red)}td.r small.paid{color:var(--ok)}
-.grp summary{display:flex;justify-content:space-between;align-items:baseline;gap:10px;list-style:none;background:#fff;border-radius:16px;padding:13px 16px;font-size:var(--t-sub);font-weight:600}
+.grp summary{display:flex;justify-content:space-between;align-items:baseline;gap:10px;list-style:none;background:transparent;border-radius:16px;padding:13px 16px;font-size:var(--t-sub);font-weight:600}
 .grp summary::-webkit-details-marker{display:none}
 .grp summary .cnt{font-weight:400;color:var(--muted);font-size:var(--t-foot);margin-left:6px}
 .grp summary .chev{color:#C7C7CC;margin-left:8px;display:inline-block;transition:transform .2s}
 .grp[open] summary{border-radius:16px 16px 0 0}
 .grp[open] summary .chev{transform:rotate(90deg)}
-.grp table{border-radius:0 0 16px 16px;padding-top:0}
+.grp table{border-radius:0 0 16px 16px;padding-top:0;background:transparent!important;box-shadow:none!important}
 .grp td{border-top:.5px solid var(--sep)}
 .code{font-size:var(--t-cap1);color:var(--muted);letter-spacing:.02em}
-.atot{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;background:#fff;border-radius:16px;padding:14px 16px;margin-top:4px;border-top:2px solid var(--ink)}
+.atot{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;border-radius:16px;padding:14px 16px;margin-top:8px}
 .atot .l{font-size:var(--t-head);font-weight:700}
 .atot .rt{text-align:right}
 .atot .rt .v{font-size:var(--t-3);line-height:22px;font-weight:700;white-space:nowrap}
@@ -284,7 +287,7 @@ document.addEventListener("touchmove",function(e){if(e.touches.length>1||(e.scal
 </nav>
 
 <script>
-const VERSION = "v7.1";
+const VERSION = "v7.2";
 // No expense numbers live in this file. They are fetched from your private Apps Script with your key.
 const LS = {get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 
