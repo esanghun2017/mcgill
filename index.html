@@ -287,7 +287,7 @@ document.addEventListener("touchmove",function(e){if(e.touches.length>1||(e.scal
 </nav>
 
 <script>
-const VERSION = "v7.3";
+const VERSION = "v7.4";
 // No expense numbers live in this file. They are fetched from your private Apps Script with your key.
 const LS = {get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 
@@ -393,25 +393,26 @@ function render(tx, asOf, src) {
   // Header + cards
   $("sub").textContent = `McGill University · BSc Year 1 (2026–27) · Data as of ${fmtDate(asOf)}`;
   putMoney($("net"), net);
-  $("net").style.color = net < 0 ? "#248A3D" : "var(--red)";
+  $("net").style.color = net < 0 ? "var(--red)" : "#248A3D";
   putMoney($("inflow"), inflow);
   $("respsplit").textContent = `EAP ${short(resp.EAP)} · PSE ${short(resp.PSE)}`;
   putMoney($("out"), out);
   putMoney($("ess"), ess);
   putMoney($("ext"), ext);
   const used = inflow ? out / inflow * 100 : 0;
-  // Bar turns blue when the balance goes negative
-  const neg = net < 0, base = Math.max(inflow, out) || 1;
-  const b1 = el("div"); b1.style.width = (ess / base * 100) + "%"; b1.style.background = neg ? "#248A3D" : "var(--tint)";
-  const b2 = el("div"); b2.style.width = (ext / base * 100) + "%"; b2.style.background = neg ? "#8FD19E" : "var(--soft)";
-  $("ubar").append(b1, b2);
+  // Bar: red = spent, green = still left; overspent shows all red
+  const base = Math.max(inflow, out) || 1;
+  const b1 = el("div"); b1.style.width = (ess / base * 100) + "%"; b1.style.background = "var(--tint)";
+  const b2 = el("div"); b2.style.width = (ext / base * 100) + "%"; b2.style.background = "var(--soft)";
+  const b3 = el("div"); b3.style.width = (Math.max(net, 0) / base * 100) + "%"; b3.style.background = "#248A3D";
+  $("ubar").append(b1, b2, b3);
   $("usedpct").textContent = `${used.toFixed(1)}% of withdrawals spent`;
   $("inflowlbl").textContent = short(inflow);
 
   // Summary
   const sm = $("summary");
   sm.append("Drawn ", putMoney(el("b", "inc"), inflow), " from the RESP and spent ",
-    putMoney(el("b", "spend"), out), " so far, leaving ", putMoney(el("b"), net), ". The biggest cost is ",
+    putMoney(el("b", "spend"), out), " so far, leaving ", putMoney(el("b", net < 0 ? "spend" : "inc"), net), ". The biggest cost is ",
     el("b", null, catList[0].n.toLowerCase()), " at ", el("b", null, catList[0].s.toFixed(0) + "%"), " of all spending.");
 
   // Categories
