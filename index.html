@@ -140,6 +140,9 @@ td.r small.spend{color:var(--red)}td.r small.paid{color:var(--ok)}
 .okline{font-size:var(--t-foot);line-height:16px;margin-top:10px;padding:8px 10px;background:#E8F5EC;color:#1B6E31;border-radius:12px}
 @media(max-width:640px){.cards3{grid-template-columns:1fr 1fr}.cards3 .big{grid-column:span 2}}
 .setlink{background:none;border:none;color:#8E8E93;font:inherit;font-size:var(--t-cap1);text-decoration:underline;padding:4px;cursor:pointer}
+/* table headers like ep-sim: dark text + coloured underline */
+th,th:first-child,th:last-child{background:none!important;color:#3A3A3C!important;font-weight:700!important;border-radius:0!important;border-bottom:2px solid #ED1B2F!important;padding-top:12px!important;padding-bottom:9px!important}
+th:first-child{padding-left:14px!important}th:last-child{padding-right:14px!important}
 </style>
 <script>
 /* No pinch / double-tap zoom */
@@ -287,7 +290,7 @@ document.addEventListener("touchmove",function(e){if(e.touches.length>1||(e.scal
 </nav>
 
 <script>
-const VERSION = "v7.4";
+const VERSION = "v7.5";
 // No expense numbers live in this file. They are fetched from your private Apps Script with your key.
 const LS = {get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 
